@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLO-PLO Mapping · ACME 2567 · RMUTI</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════ */
+:root {
+  --ink:      #0d1117;
+  --ink2:     #161b22;
+  --ink3:     #21262d;
+  --border:   #30363d;
+  --muted:    #8b949e;
+  --text:     #e6edf3;
+  --subtext:  #7d8590;
+  --c1: #58a6ff;   /* PLO1 blue */
+  --c2: #3fb950;   /* PLO2 green */
+  --c3: #bc8cff;   /* PLO3 purple */
+  --c4: #f78166;   /* PLO4 orange-red ★ dominant */
+  --c5: #e3b341;   /* PLO5 amber */
+  --c6: #ff7b72;   /* PLO6 coral */
+  --c7: #39d353;   /* PLO7 lime */
+  --accent: #58a6ff;
+  --glow4: rgba(247,129,102,.25);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: 'Noto Sans Thai', 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════
+   GRID NOISE BACKGROUND
+═══════════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(88,166,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(88,166,255,.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.page { position: relative; z-index: 1; max-width: 1480px; margin: 0 auto; padding: 0 20px 40px; }
+
+/* ═══════════════════════════════════════
+   MASTHEAD
+═══════════════════════════════════════ */
+.masthead {
+  padding: 36px 0 28px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: end;
+}
+.m-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 2px; color: var(--c4);
+  text-transform: uppercase; margin-bottom: 10px;
+}
+.m-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c4);
+  animation: blink 1.8s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+.m-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(18px, 2.4vw, 32px);
+  font-weight: 700; line-height: 1.2; color: #fff;
+  margin-bottom: 6px;
+}
+.m-sub { font-size: 13px; color: var(--subtext); }
+.kpi-strip { display: flex; gap: 24px; }
+.kpi { text-align: right; }
+.kpi-n {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 700; line-height: 1; color: #fff;
+  background: linear-gradient(135deg, var(--c4), #e3b341);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.kpi-l { font-size: 10px; color: var(--subtext); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px; }
+.kpi-div { width: 1px; background: var(--border); align-self: stretch; }
+
+/* ═══════════════════════════════════════
+   NAV TABS
+═══════════════════════════════════════ */
+.nav {
+  display: flex; gap: 4px; flex-wrap: wrap;
+  background: var(--ink2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+.nav-btn {
+  padding: 8px 16px; border-radius: 7px;
+  cursor: pointer; font-size: 12px; font-weight: 600;
+  color: var(--subtext); transition: all .2s;
+  font-family: 'Space Grotesk', sans-serif;
+  white-space: nowrap; border: none; background: none;
+}
+.nav-btn:hover { color: var(--text); background: var(--ink3); }
+.nav-btn.on {
+  background: var(--ink3); color: #fff;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+/* ═══════════════════════════════════════
+   VIEWS
+═══════════════════════════════════════ */
+.view { display: none; }
+.view.show { display: block; animation: fadeUp .35s ease; }
+@keyframes fadeUp { from{ opacity:0; transform:translateY(12px) } to{ opacity:1; transform:none } }
+
+/* ═══════════════════════════════════════
+   SECTION HEADER
+═══════════════════════════════════════ */
+.sec-hd {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 18px;
+}
+.sec-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: 2px; color: var(--accent); text-transform: uppercase;
+  padding: 3px 10px; border-radius: 4px;
+  background: rgba(88,166,255,.1); border: 1px solid rgba(88,166,255,.2);
+}
+.sec-line { flex: 1; height: 1px; background: var(--border); }
+
+/* ═══════════════════════════════════════
+   VIEW 1: PLO SHOWCASE
+═══════════════════════════════════════ */
+.plo-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+@media(max-width:1100px){ .plo-grid{ grid-template-columns: repeat(4,1fr); } }
+@media(max-width:700px) { .plo-grid{ grid-template-columns: repeat(2,1fr); } }
+
+.plo-card {
+  background: var(--ink2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 14px 14px;
+  cursor: pointer;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+  position: relative; overflow: hidden;
+}
+.plo-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  border-radius: 12px 12px 0 0;
+}
+.plo-card:hover { transform: translateY(-5px); }
+.plo-card.selected {
+  box-shadow: 0 0 0 2px currentColor;
+}
+
+/* Color themes per PLO */
+.pc1 { --cc: var(--c1); color: var(--c1); } .pc1::before{ background:var(--c1); }
+.pc2 { --cc: var(--c2); color: var(--c2); } .pc2::before{ background:var(--c2); }
+.pc3 { --cc: var(--c3); color: var(--c3); } .pc3::before{ background:var(--c3); }
+.pc4 { --cc: var(--c4); color: var(--c4); } .pc4::before{ background:var(--c4); }
+.pc5 { --cc: var(--c5); color: var(--c5); } .pc5::before{ background:var(--c5); }
+.pc6 { --cc: var(--c6); color: var(--c6); } .pc6::before{ background:var(--c6); }
+.pc7 { --cc: var(--c7); color: var(--c7); } .pc7::before{ background:var(--c7); }
+.plo-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.4), 0 0 0 1px var(--cc); }
+
+.plo-id {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px; font-weight: 700; letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.plo-ring { width: 68px; height: 68px; margin: 0 auto 10px; position: relative; }
+.plo-ring svg { transform: rotate(-90deg); }
+.pr-bg { fill: none; stroke: rgba(255,255,255,.07); stroke-width: 5; }
+.pr-fill { fill: none; stroke-width: 5; stroke-linecap: round;
+  transition: stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1); }
+.pr-label {
+  position: absolute; inset: 0; display: flex;
+  flex-direction: column; align-items: center; justify-content: center;
+}
+.pr-num { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #fff; line-height: 1; }
+.pr-sub { font-size: 9px; color: var(--subtext); letter-spacing: .5px; }
+
+.plo-skill-type {
+  display: inline-block; font-size: 9px; font-weight: 700;
+  padding: 2px 7px; border-radius: 20px; margin-bottom: 8px;
+  letter-spacing: .5px; text-transform: uppercase;
+}
+.st-specific { background: rgba(88,166,255,.12); color: #58a6ff;
+  border: 1px solid rgba(88,166,255,.25); }
+.st-generic  { background: rgba(57,211,83,.12); color: #39d353;
+  border: 1px solid rgba(57,211,83,.25); }
+
+.plo-desc { font-size: 11px; color: var(--subtext); line-height: 1.5; }
+.plo-tags { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 8px; }
+.plo-tag {
+  font-size: 9px; padding: 1px 6px; border-radius: 3px;
+  background: rgba(255,255,255,.05); color: var(--subtext);
+  border: 1px solid var(--border);
+}
+
+/* PLO detail drawer */
+.plo-detail {
+  background: var(--ink2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 22px 26px;
+  margin-bottom: 22px; display: none;
+}
+.plo-detail.open { display: flex; gap: 28px; align-items: flex-start;
+  animation: fadeUp .3s ease; }
+.pd-badge {
+  flex-shrink: 0; width: 64px; height: 64px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700;
+}
+.pd-body { flex: 1; }
+.pd-title { font-weight: 700; font-size: 16px; color: #fff; margin-bottom: 6px; }
+.pd-desc { color: var(--text); line-height: 1.75; margin-bottom: 12px; font-size: 13px; }
+.pd-kws { display: flex; flex-wrap: wrap; gap: 5px; }
+.pd-kw {
+  font-size: 11px; padding: 3px 9px; border-radius: 5px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ═══════════════════════════════════════
+   VIEW 2: BAR DISTRIBUTION
+═══════════════════════════════════════ */
+.dist-layout { display: grid; grid-template-columns: 1fr 380px; gap: 20px; }
+@media(max-width:900px){ .dist-layout{ grid-template-columns: 1fr; } }
+
+.bar-list { display: flex; flex-direction: column; gap: 10px; }
+.bar-item { display: flex; align-items: center; gap: 12px; }
+.bi-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+  width: 48px; text-align: right; flex-shrink: 0;
+}
+.bi-track {
+  flex: 1; height: 36px; background: rgba(255,255,255,.04);
+  border-radius: 6px; overflow: hidden; position: relative;
+}
+.bi-bar {
+  height: 100%; border-radius: 6px; display: flex; align-items: center;
+  padding: 0 12px; font-size: 11.5px; font-weight: 600; color: #fff;
+  transition: width 1.8s cubic-bezier(.34,1.56,.64,1); min-width: 72px;
+  position: relative;
+}
+.bi-bar::after {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.07));
+}
+.bi-count { flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; width: 40px; }
+.bi-desc { flex-shrink: 0; font-size: 11.5px; color: var(--subtext); max-width: 220px; }
+
+/* Side panel */
+.side-panels { display: flex; flex-direction: column; gap: 14px; }
+.side-card {
+  background: var(--ink2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px;
+}
+.sc-title {
+  font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 2px;
+  color: var(--accent); text-transform: uppercase; margin-bottom: 12px;
+}
+.donut-wrap { display: flex; align-items: center; gap: 16px; }
+.donut-legend { display: flex; flex-direction: column; gap: 8px; }
+.dl-item { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.dl-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.dl-pct { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; margin-left: auto; padding-left: 12px; }
+
+.top-list { display: flex; flex-direction: column; gap: 7px; }
+.tl-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px; border-radius: 6px; background: var(--ink3);
+}
+.tl-rank { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--subtext); width: 18px; }
+.tl-name { flex: 1; font-size: 11px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-val { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--c4); flex-shrink: 0; }
+
+/* ═══════════════════════════════════════
+   VIEW 3: HEATMAP
+═══════════════════════════════════════ */
+.hm-controls {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center;
+}
+.hm-filter {
+  padding: 5px 13px; border-radius: 6px; cursor: pointer;
+  font-size: 11px; font-weight: 600; font-family: 'Space Grotesk', sans-serif;
+  border: 1px solid var(--border); background: var(--ink2); color: var(--subtext);
+  transition: all .18s;
+}
+.hm-filter:hover, .hm-filter.on {
+  background: var(--ink3); color: var(--text); border-color: var(--accent);
+}
+.hm-legend { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hl-item { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--subtext); }
+.hl-swatch { width: 16px; height: 16px; border-radius: 3px; }
+
+.hm-scroll { overflow: auto; border: 1px solid var(--border); border-radius: 10px;
+  max-height: 70vh; }
+.hm-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.hm-scroll::-webkit-scrollbar-track { background: var(--ink2); }
+.hm-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+table.hm { border-collapse: collapse; width: 100%; font-size: 12px; }
+thead.hm-head { position: sticky; top: 0; z-index: 9; background: var(--ink2); }
+.hm th {
+  padding: 10px 8px; text-align: center; white-space: nowrap;
+  border-bottom: 2px solid var(--border); font-weight: 700;
+}
+.hm th.th-n { text-align: left; padding-left: 14px; min-width: 200px; font-family: 'Noto Sans Thai', sans-serif; }
+.hm th.th-c { text-align: left; min-width: 120px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--subtext); }
+.hm th.th-p { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .5px; min-width: 46px; }
+.hm td { padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,.03); }
+.hm td.td-n { padding-left: 14px; font-size: 12px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hm td.td-c { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--subtext); }
+.hm td.td-cnt { text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--subtext); }
+.hm tr:hover td { background: rgba(88,166,255,.04); }
+.hm tr.cat-sep td {
+  background: rgba(88,166,255,.06); padding: 8px 14px;
+  font-family: 'JetBrains Mono', monospace; font-size: 9px;
+  letter-spacing: 2px; color: var(--accent); text-transform: uppercase;
+  border-top: 2px solid rgba(88,166,255,.2);
+}
+.cell {
+  width: 34px; height: 28px; border-radius: 5px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+  cursor: default; transition: transform .15s;
+}
+.cell:hover { transform: scale(1.3); z-index: 2; position: relative; }
+.c-0 { background: rgba(255,255,255,.03); color: transparent; }
+.c-1 { background: #0d2231; color: #58a6ff; }
+.c-2 { background: #0f2d1c; color: #3fb950; }
+.c-3 { background: #1f1733; color: #bc8cff; }
+.c-4 { background: #2d1607; color: var(--c4); }
+.c-5 { background: #2a1f00; color: var(--c5); }
+.c-6 { background: #2d0e0e; color: var(--c6); }
+
+/* Match PLO color to cell */
+.hm-p1 .cell.c-pos { background: rgba(88,166,255,.18); color: #58a6ff; }
+.hm-p2 .cell.c-pos { background: rgba(63,185,80,.18); color: #3fb950; }
+.hm-p3 .cell.c-pos { background: rgba(188,140,255,.18); color: #bc8cff; }
+.hm-p4 .cell.c-pos { background: rgba(247,129,102,.18); color: var(--c4); }
+.hm-p5 .cell.c-pos { background: rgba(227,179,65,.18); color: var(--c5); }
+.hm-p6 .cell.c-pos { background: rgba(255,123,114,.18); color: var(--c6); }
+.hm-p7 .cell.c-pos { background: rgba(57,211,83,.18); color: var(--c7); }
+
+/* ═══════════════════════════════════════
+   VIEW 4: CLO DETAIL TABLE
+═══════════════════════════════════════ */
+.clo-search {
+  display: flex; gap: 10px; margin-bottom: 14px; align-items: center;
+}
+.clo-input {
+  flex: 1; max-width: 400px;
+  background: var(--ink2); border: 1px solid var(--border); color: var(--text);
+  border-radius: 7px; padding: 8px 14px; font-size: 13px; font-family: inherit;
+  outline: none;
+}
+.clo-input:focus { border-color: var(--accent); }
+.clo-input::placeholder { color: var(--subtext); }
+
+table.clo-tbl { border-collapse: collapse; width: 100%; font-size: 12px; }
+.clo-tbl th {
+  position: sticky; top: 0; z-index: 9;
+  background: var(--ink2); padding: 10px 12px; text-align: left;
+  border-bottom: 2px solid var(--border); font-weight: 700; font-size: 11px;
+  white-space: nowrap; cursor: pointer;
+}
+.clo-tbl th:hover { color: var(--accent); }
+.clo-tbl td { padding: 7px 12px; border-bottom: 1px solid rgba(255,255,255,.03); vertical-align: top; }
+.clo-tbl tr:hover td { background: rgba(88,166,255,.04); }
+.plo-chip {
+  display: inline-block; font-size: 9px; font-weight: 700; font-family: 'JetBrains Mono', monospace;
+  padding: 2px 6px; border-radius: 3px; margin: 1px;
+}
+
+/* ═══════════════════════════════════════
+   VIEW 5: OVERVIEW DASHBOARD
+═══════════════════════════════════════ */
+.ov-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media(max-width:900px){ .ov-layout{ grid-template-columns:1fr; } }
+
+.ov-card {
+  background: var(--ink2); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+}
+.ov-title {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px;
+  color: var(--accent); text-transform: uppercase; margin-bottom: 16px;
+}
+.stat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 18px; }
+.stat-item {
+  background: var(--ink3); border-radius: 8px; padding: 14px;
+  text-align: center; border: 1px solid var(--border);
+}
+.stat-n { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 700; color: #fff; line-height: 1; }
+.stat-l { font-size: 10px; color: var(--subtext); margin-top: 4px; }
+
+.struct-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.struct-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); }
+.struct-table td:last-child { text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--accent); }
+.struct-table tr:last-child td { border-bottom: none; }
+.struct-section { background: rgba(88,166,255,.06); }
+.struct-section td { color: var(--accent); font-weight: 600; padding: 8px 10px; }
+.struct-indent { padding-left: 24px !important; color: var(--subtext); }
+
+.insight-list { display: flex; flex-direction: column; gap: 12px; }
+.insight-item { display: flex; gap: 12px; padding: 12px; background: var(--ink3); border-radius: 8px; border: 1px solid var(--border); }
+.ins-icon { font-size: 22px; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+.ins-title { font-weight: 700; font-size: 13px; color: #fff; margin-bottom: 4px; }
+.ins-desc { font-size: 12px; color: var(--subtext); line-height: 1.6; }
+
+/* ═══════════════════════════════════════
+   TOOLTIP
+═══════════════════════════════════════ */
+#tooltip {
+  position: fixed; z-index: 9999;
+  background: var(--ink); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 14px;
+  font-size: 12px; pointer-events: none; display: none;
+  max-width: 280px; line-height: 1.6;
+  box-shadow: 0 8px 32px rgba(0,0,0,.6);
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer {
+  border-top: 1px solid var(--border); padding: 16px 0;
+  text-align: center; font-size: 10.5px; color: var(--subtext);
+  margin-top: 24px;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ════════════ MASTHEAD ════════════ -->
+<header class="masthead">
+  <div>
+    <div class="m-eyebrow"><span class="m-dot"></span>RMUTI · คณะระบบรางและการขนส่ง · หลักสูตร ปรับปรุง 2567</div>
+    <h1 class="m-title">CLO–PLO Curriculum Mapping Dashboard<br>
+      <span style="font-size:.6em; color:var(--subtext); font-weight:400">วิศวกรรมศาสตรบัณฑิต สาขาวิชาวิศวกรรมซ่อมบำรุงอากาศยาน</span>
+    </h1>
+    <div class="m-sub">Aircraft Maintenance Engineering · มคอ.2 ฉบับปรับปรุง พ.ศ. 2567 · มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน นครราชสีมา</div>
+  </div>
+  <div class="kpi-strip">
+    <div class="kpi"><div class="kpi-n" id="kn1">7</div><div class="kpi-l">PLO</div></div>
+    <div class="kpi-div"></div>
+    <div class="kpi"><div class="kpi-n" id="kn2">0</div><div class="kpi-l">รายวิชา</div></div>
+    <div class="kpi-div"></div>
+    <div class="kpi"><div class="kpi-n" id="kn3">0</div><div class="kpi-l">CLO</div></div>
+    <div class="kpi-div"></div>
+    <div class="kpi"><div class="kpi-n" id="kn4">0</div><div class="kpi-l">Links</div></div>
+  </div>
+</header>
+
+<!-- ════════════ NAV ════════════ -->
+<nav class="nav">
+  <button class="nav-btn on" onclick="showView('plo',this)">🎯 PLO Outcomes</button>
+  <button class="nav-btn" onclick="showView('dist',this)">📊 CLO Distribution</button>
+  <button class="nav-btn" onclick="showView('heat',this)">🔥 Course Heatmap</button>
+  <button class="nav-btn" onclick="showView('clo',this)">📋 CLO Details</button>
+  <button class="nav-btn" onclick="showView('ov',this)">🏛 Overview</button>
+</nav>
+
+<!-- ════════════ VIEW: PLO ════════════ -->
+<div class="view show" id="v-plo">
+  <div class="sec-hd">
+    <span class="sec-tag">Program Learning Outcomes</span>
+    <span style="font-size:13px;color:var(--subtext)">ผลลัพธ์การเรียนรู้ระดับหลักสูตร · คลิกที่ PLO เพื่อดูรายละเอียด</span>
+    <span class="sec-line"></span>
+  </div>
+  <div class="plo-grid" id="ploGrid"></div>
+  <div class="plo-detail" id="ploDetail"></div>
+</div>
+
+<!-- ════════════ VIEW: DISTRIBUTION ════════════ -->
+<div class="view" id="v-dist">
+  <div class="sec-hd">
+    <span class="sec-tag">CLO Distribution</span>
+    <span style="font-size:13px;color:var(--subtext)">การกระจาย CLO ต่อ PLO ทั้ง 7 ข้อ</span>
+    <span class="sec-line"></span>
+  </div>
+  <div class="dist-layout">
+    <div>
+      <div class="bar-list" id="barList"></div>
+    </div>
+    <div class="side-panels">
+      <div class="side-card">
+        <div class="sc-title">Specific vs Generic Skills</div>
+        <div class="donut-wrap">
+          <svg width="100" height="100" viewBox="0 0 100 100" id="donut"></svg>
+          <div class="donut-legend" id="donutLegend"></div>
+        </div>
+      </div>
+      <div class="side-card">
+        <div class="sc-title">Top CLO-Rich Courses</div>
+        <div class="top-list" id="topList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ VIEW: HEATMAP ════════════ -->
+<div class="view" id="v-heat">
+  <div class="sec-hd">
+    <span class="sec-tag">Course–PLO Heatmap</span>
+    <span style="font-size:13px;color:var(--subtext)">จำนวน CLO ที่เชื่อมโยงต่อ PLO ในแต่ละรายวิชา (84 วิชา)</span>
+    <span class="sec-line"></span>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+    <div class="hm-controls" id="hmFilters"></div>
+    <div class="hm-legend">
+      <span style="font-size:10px;color:var(--subtext)">จำนวน CLO:</span>
+      <div class="hl-item"><div class="hl-swatch" style="background:rgba(255,255,255,.05)"></div>0</div>
+      <div class="hl-item"><div class="hl-swatch" style="background:rgba(88,166,255,.2)"></div>1</div>
+      <div class="hl-item"><div class="hl-swatch" style="background:rgba(88,166,255,.35)"></div>2–3</div>
+      <div class="hl-item"><div class="hl-swatch" style="background:rgba(247,129,102,.35)"></div>4–5</div>
+      <div class="hl-item"><div class="hl-swatch" style="background:rgba(247,129,102,.6)"></div>6+</div>
+    </div>
+  </div>
+  <div class="hm-scroll">
+    <table class="hm" id="hmTable"></table>
+  </div>
+</div>
+
+<!-- ════════════ VIEW: CLO DETAILS ════════════ -->
+<div class="view" id="v-clo">
+  <div class="sec-hd">
+    <span class="sec-tag">CLO Details</span>
+    <span style="font-size:13px;color:var(--subtext)">รายละเอียด CLO ทุกรายวิชา พร้อม PLO Mapping</span>
+    <span class="sec-line"></span>
+  </div>
+  <div class="clo-search">
+    <input class="clo-input" type="text" id="cloSearch" placeholder="🔍 ค้นหาชื่อวิชา, รหัสวิชา, หรือ CLO..." oninput="filterCLO()">
+    <span id="cloCount" style="font-size:12px;color:var(--subtext);white-space:nowrap;"></span>
+  </div>
+  <div style="overflow:auto;border:1px solid var(--border);border-radius:10px;max-height:65vh;">
+    <table class="clo-tbl" id="cloTable"></table>
+  </div>
+</div>
+
+<!-- ════════════ VIEW: OVERVIEW ════════════ -->
+<div class="view" id="v-ov">
+  <div class="sec-hd">
+    <span class="sec-tag">Curriculum Overview</span>
+    <span style="font-size:13px;color:var(--subtext)">ภาพรวมและ Key Insights ของหลักสูตร</span>
+    <span class="sec-line"></span>
+  </div>
+  <div class="stat-grid" style="max-width:900px;margin-bottom:20px;">
+    <div class="stat-item"><div class="stat-n">84</div><div class="stat-l">รายวิชา</div></div>
+    <div class="stat-item"><div class="stat-n" style="color:var(--c4)">313</div><div class="stat-l">CLO ทั้งหมด</div></div>
+    <div class="stat-item"><div class="stat-n" style="color:var(--c5)">468</div><div class="stat-l">CLO-PLO Links</div></div>
+    <div class="stat-item"><div class="stat-n">138</div><div class="stat-l">หน่วยกิตรวม</div></div>
+    <div class="stat-item"><div class="stat-n">4</div><div class="stat-l">ปีการศึกษา</div></div>
+    <div class="stat-item"><div class="stat-n" style="color:var(--c3)">3.7</div><div class="stat-l">CLO เฉลี่ย/รายวิชา</div></div>
+  </div>
+  <div class="ov-layout">
+    <div class="ov-card">
+      <div class="ov-title">โครงสร้างหลักสูตร</div>
+      <table class="struct-table">
+        <tr class="struct-section"><td colspan="2">หมวดวิชาศึกษาทั่วไป (General Education)</td><td>24 หน่วยกิต</td></tr>
+        <tr><td class="struct-indent" colspan="2">· ทักษะการคิดสร้างสรรค์และการแก้ปัญหา</td><td>1</td></tr>
+        <tr><td class="struct-indent" colspan="2">· ทักษะการสื่อสาร</td><td>12</td></tr>
+        <tr><td class="struct-indent" colspan="2">· ทักษะเทคโนโลยีนวัตกรรม</td><td>3</td></tr>
+        <tr><td class="struct-indent" colspan="2">· ทักษะการเป็นผู้ประกอบการ</td><td>3</td></tr>
+        <tr><td class="struct-indent" colspan="2">· ทักษะการมีส่วนร่วมทางสังคมและชุมชน</td><td>5</td></tr>
+        <tr class="struct-section"><td colspan="2">หมวดวิชาเฉพาะ (Major Courses)</td><td>108 หน่วยกิต</td></tr>
+        <tr><td class="struct-indent" colspan="2">· พื้นฐานคณิตศาสตร์และวิทยาศาสตร์</td><td>14</td></tr>
+        <tr><td class="struct-indent" colspan="2">· พื้นฐานทางวิศวกรรม</td><td>14</td></tr>
+        <tr><td class="struct-indent" colspan="2">· วิชาบังคับทางวิศวกรรม (AME Core)</td><td>67</td></tr>
+        <tr><td class="struct-indent" colspan="2">· วิชาเลือกทางวิศวกรรม</td><td>6</td></tr>
+        <tr><td class="struct-indent" colspan="2">· เสริมสร้างประสบการณ์วิชาชีพ</td><td>7</td></tr>
+        <tr class="struct-section"><td colspan="2">หมวดวิชาเลือกเสรี (Free Electives)</td><td>6 หน่วยกิต</td></tr>
+      </table>
+    </div>
+    <div class="ov-card">
+      <div class="ov-title">Key Insights จากการวิเคราะห์</div>
+      <div class="insight-list" id="insightList"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="m-dot" style="display:inline-block;margin-right:6px;vertical-align:middle;"></span>
+  CLO-PLO Mapping Dashboard · วิศวกรรมซ่อมบำรุงอากาศยาน ปรับปรุง 2567 · RMUTI ·
+  ข้อมูลจาก มคอ.2 และ CLO_PLO_Mapping_ACME_2567.xlsx · ฉบับร่างเชิงวิเคราะห์
+</footer>
+</div>
+
+<div id="tooltip"></div>
+
+<script>
+/* ══════════════════════════════════════════
+   DATA — ดึงจาก Excel จริง
+══════════════════════════════════════════ */
+const PLO_DATA = [
+  { id:1, count:55, hex:'#58a6ff', type:'Specific',
+    title:'PLO1 · คณิตศาสตร์ วิทยาศาสตร์ และพื้นฐานวิศวกรรม',
+    desc:'อธิบายหลักการทางคณิตศาสตร์ วิทยาศาสตร์ และพื้นฐานทางวิศวกรรม',
+    kw:['คณิตศาสตร์','ฟิสิกส์','เคมี','แคลคูลัส','สถิติ','กลศาสตร์','ทฤษฎี','คำนวณ','พื้นฐาน'] },
+  { id:2, count:50, hex:'#3fb950', type:'Specific',
+    title:'PLO2 · สังคม สิ่งแวดล้อม และบริบทอุตสาหกรรม',
+    desc:'เข้าใจปัจจัยทางวัฒนธรรม สังคม สิ่งแวดล้อม เศรษฐกิจและเทคโนโลยี เพื่อปรับใช้กับงานทางวิศวกรรมซ่อมบำรุงอากาศยานได้อย่างเหมาะสม',
+    kw:['สังคม','สิ่งแวดล้อม','เศรษฐกิจ','วัฒนธรรม','กฎหมาย','ความปลอดภัย','จรรยาบรรณ'] },
+  { id:3, count:65, hex:'#bc8cff', type:'Specific',
+    title:'PLO3 · เทคโนโลยี สารสนเทศ และนวัตกรรม',
+    desc:'ประยุกต์ใช้ความรู้ เทคโนโลยีทางคอมพิวเตอร์ และสารสนเทศในการออกแบบทางวิศวกรรมซ่อมบำรุงอากาศยาน และแสวงหาความรู้ใหม่โดยใช้กลยุทธการเรียนรู้ที่เหมาะสม',
+    kw:['คอมพิวเตอร์','สารสนเทศ','ดิจิทัล','ซอฟต์แวร์','CAD','FEA','AI/ML','นวัตกรรม','สืบค้น'] },
+  { id:4, count:105, hex:'#f78166', type:'Specific',
+    title:'PLO4 · ซ่อมบำรุง ตรวจสอบ และควบคุมอากาศยาน',
+    desc:'อ่านและปฏิบัติตามคู่มืองานซ่อมบำรุงอากาศยาน พร้อมทั้งวิเคราะห์ข้อมูลทางวิศวกรรม เพื่อการควบคุม ตรวจสอบ และซ่อมบำรุงอากาศยาน',
+    kw:['คู่มือ','ซ่อมบำรุง','ตรวจสอบ','ซ่อมแซม','ควบคุม','ระบบอากาศยาน','เครื่องมือ','ปฏิบัติ'] },
+  { id:5, count:59, hex:'#e3b341', type:'Specific',
+    title:'PLO5 · แก้ปัญหา วิเคราะห์ และผู้ประกอบการ',
+    desc:'เลือกวิธีแก้ปัญหา วางแผน และคิดวิเคราะห์อย่างเป็นระบบและมีเหตุมีผลตามหลักวิชาการที่ก่อให้เกิดผลสัมฤทธิ์ในการทำงานและต่อยอดไปสู่การเป็นผู้ประกอบการ',
+    kw:['แก้ปัญหา','วิเคราะห์','วางแผน','ตัดสินใจ','โครงงาน','ประเมิน','ผู้ประกอบการ','พัฒนา'] },
+  { id:6, count:49, hex:'#ff7b72', type:'Generic',
+    title:'PLO6 · คุณธรรม จริยธรรม และภาวะผู้นำ',
+    desc:'มีคุณธรรม จริยธรรม และยึดมั่นในจรรยาบรรณแห่งวิชาชีพวิศวกรรม มีภาวะผู้นำและความรับผิดชอบ ตัดสินใจในสถานการณ์ทางวิศวกรรมและทำงานร่วมกับผู้อื่นได้',
+    kw:['คุณธรรม','จริยธรรม','จรรยาบรรณ','วินัย','ความรับผิดชอบ','ทีมเวิร์ก','ภาวะผู้นำ'] },
+  { id:7, count:85, hex:'#39d353', type:'Generic',
+    title:'PLO7 · ภาษา การสื่อสาร และการนำเสนอ',
+    desc:'มีความสามารถในการใช้ภาษา ทั้งภาษาไทยและภาษาอังกฤษ รวมถึงทักษะในการสื่อสารและการนำเสนองานด้านวิศวกรรม',
+    kw:['ภาษาไทย','ภาษาอังกฤษ','สื่อสาร','นำเสนอ','รายงาน','เขียน','ศัพท์เทคนิค'] }
+];
+
+const COURSES = [{"code":"00-400-060-001","name_th":"คณิตศาสตร์และสถิติในชีวิตประจำวัน","name_en":"Mathematics and Statistics in Daily Life","credits":"3(3-0-6)","num_clo":5,"plo1":3,"plo2":0,"plo3":0,"plo4":2,"plo5":2,"plo6":1,"plo7":0,"plo_support":"PLO1, PLO4, PLO5, PLO6","cat":"ge-think"},{"code":"00-400-060-002","name_th":"คมการคิด","name_en":"Art of Thinking","credits":"3(2-2-5)","num_clo":5,"plo1":1,"plo2":0,"plo3":1,"plo4":1,"plo5":2,"plo6":1,"plo7":0,"plo_support":"PLO1, PLO3, PLO4, PLO5, PLO6","cat":"ge-think"},{"code":"00-400-060-003","name_th":"มหัศจรรย์พลังคิดบวก","name_en":"Miracle of Positive Thinking Power","credits":"3(2-2-5)","num_clo":5,"plo1":1,"plo2":0,"plo3":1,"plo4":0,"plo5":3,"plo6":0,"plo7":0,"plo_support":"PLO1, PLO3, PLO5","cat":"ge-think"},{"code":"00-400-060-004","name_th":"วิทยาศาสตร์มีคำตอบ","name_en":"Scientific Method","credits":"3(2-2-5)","num_clo":4,"plo1":1,"plo2":0,"plo3":1,"plo4":0,"plo5":1,"plo6":1,"plo7":0,"plo_support":"PLO1, PLO3, PLO5, PLO6","cat":"ge-think"},{"code":"00-400-060-005","name_th":"อานุภาพแห่งการคิด","name_en":"Power of Thinking","credits":"3(2-2-5)","num_clo":4,"plo1":0,"plo2":0,"plo3":3,"plo4":0,"plo5":3,"plo6":1,"plo7":0,"plo_support":"PLO3, PLO5, PLO6","cat":"ge-think"},{"code":"00-400-060-006","name_th":"กุญแจสู่ความสำเร็จ","name_en":"Keys to Success","credits":"1(0-2-1)","num_clo":2,"plo1":1,"plo2":0,"plo3":0,"plo4":0,"plo5":2,"plo6":0,"plo7":1,"plo_support":"PLO1, PLO5, PLO7","cat":"ge-think"},{"code":"00-400-060-007","name_th":"สมาธิเพื่อพัฒนาชีวิต","name_en":"Meditation for Life Development","credits":"3(3-0-6)","num_clo":2,"plo1":1,"plo2":0,"plo3":0,"plo4":0,"plo5":1,"plo6":0,"plo7":0,"plo_support":"PLO1, PLO5","cat":"ge-think"},{"code":"00-400-060-008","name_th":"ศาสนานำชีวิต","name_en":"Religion for Living","credits":"3(3-0-6)","num_clo":1,"plo1":0,"plo2":1,"plo3":0,"plo4":0,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO2","cat":"ge-think"},{"code":"00-400-070-001","name_th":"ภาษาอังกฤษเพื่อการสื่อสาร","name_en":"English for Communication","credits":"3(3-0-6)","num_clo":3,"plo1":0,"plo2":0,"plo3":0,"plo4":0,"plo5":0,"plo6":1,"plo7":3,"plo_support":"PLO6, PLO7","cat":"ge-lang"},{"code":"00-400-070-002","name_th":"สนทนาภาษาอังกฤษในชีวิตประจำวัน","name_en":"English Conversation in Daily Life","credits":"3(3-0-6)","num_clo":3,"plo1":0,"plo2":0,"plo3":0,"plo4":0,"plo5":0,"plo6":1,"plo7":3,"plo_support":"PLO6, PLO7","cat":"ge-lang"},{"code":"00-400-070-003","name_th":"ภาษาอังกฤษในชีวิตประจำวัน","name_en":"English in Daily Life","credits":"3(2-2-5)","num_clo":3,"plo1":0,"plo2":0,"plo3":0,"plo4":0,"plo5":0,"plo6":1,"plo7":3,"plo_support":"PLO6, PLO7","cat":"ge-lang"},{"code":"00-400-070-004","name_th":"ภาษาอังกฤษพื้นฐาน","name_en":"Basic English","credits":"3(2-2-5)","num_clo":4,"plo1":0,"plo2":0,"plo3":0,"plo4":0,"plo5":0,"plo6":1,"plo7":4,"plo_support":"PLO6, PLO7","cat":"ge-lang"},{"code":"00-400-070-005","name_th":"ภาษาอังกฤษ 1","name_en":"English 1","credits":"3(2-2-5)","num_clo":4,"plo1":0,"plo2":0,"plo3":0,"plo4":0,"plo5":0,"plo6":1,"plo7":4,"plo_support":"PLO6, PLO7","cat":"ge-lang"},{"code":"00-400-070-006","name_th":"ภาษาอังกฤษ 2","name_en":"English 2","credits":"3(2-2-5)","num_clo":4,"plo1":0,"plo2":0,"plo3":0,"plo4":0,"plo5":0,"plo6":1,"plo7":4,"plo_support":"PLO6, PLO7","cat":"ge-lang"},{"code":"00-400-070-007","name_th":"ภาษาอังกฤษ 3","name_en":"English 3","credits":"3(2-2-5)","num_clo":4,"plo1":0,"plo2":0,"plo3":0,"plo4":0,"plo5":0,"plo6":1,"plo7":4,"plo_support":"PLO6, PLO7","cat":"ge-lang"},{"code":"00-400-070-008","name_th":"ภาษาไทยในยุคดิจิทัล","name_en":"Thai in the Digital Age","credits":"3(2-2-5)","num_clo":4,"plo1":0,"plo2":0,"plo3":0,"plo4":0,"plo5":0,"plo6":1,"plo7":4,"plo_support":"PLO6, PLO7","cat":"ge-lang"},{"code":"00-400-070-009","name_th":"เสพศิลป์ร่วมสมัย","name_en":"Contemporary Art Appreciation","credits":"3(1-4-4)","num_clo":1,"plo1":0,"plo2":0,"plo3":0,"plo4":0,"plo5":0,"plo6":0,"plo7":1,"plo_support":"PLO7","cat":"ge-lang"},{"code":"00-400-080-001","name_th":"วิทยาศาสตร์และเทคโนโลยีสมัยใหม่","name_en":"Science and Modern Technology","credits":"3(3-0-6)","num_clo":5,"plo1":0,"plo2":1,"plo3":5,"plo4":0,"plo5":0,"plo6":2,"plo7":1,"plo_support":"PLO2, PLO3, PLO6, PLO7","cat":"ge-tech"},{"code":"00-400-080-002","name_th":"เทคโนโลยีดิจิทัล","name_en":"Digital Technology","credits":"3(1-4-4)","num_clo":5,"plo1":0,"plo2":0,"plo3":5,"plo4":0,"plo5":0,"plo6":1,"plo7":0,"plo_support":"PLO3, PLO6","cat":"ge-tech"},{"code":"00-400-080-003","name_th":"รักษ์ทรัพยากรท้องถิ่น","name_en":"Local Resource Conservation","credits":"3(2-2-5)","num_clo":4,"plo1":0,"plo2":0,"plo3":4,"plo4":0,"plo5":0,"plo6":1,"plo7":0,"plo_support":"PLO3, PLO6","cat":"ge-tech"},{"code":"00-400-080-004","name_th":"ช่างประจำบ้าน","name_en":"Home Technician","credits":"3(1-4-4)","num_clo":4,"plo1":1,"plo2":0,"plo3":4,"plo4":0,"plo5":0,"plo6":1,"plo7":1,"plo_support":"PLO1, PLO3, PLO6, PLO7","cat":"ge-tech"},{"code":"00-400-080-005","name_th":"แนวคิดและทักษะนวัตกรรม","name_en":"Innovation Idea and Competence","credits":"3(2-2-5)","num_clo":5,"plo1":0,"plo2":0,"plo3":5,"plo4":0,"plo5":3,"plo6":1,"plo7":1,"plo_support":"PLO3, PLO5, PLO6, PLO7","cat":"ge-tech"},{"code":"00-400-080-006","name_th":"เทคโนโลยีสารสนเทศสำหรับการใช้ชีวิตอย่างชาญฉลาด","name_en":"Information Technology for Smart Living","credits":"3(2-2-5)","num_clo":3,"plo1":0,"plo2":0,"plo3":3,"plo4":0,"plo5":0,"plo6":1,"plo7":2,"plo_support":"PLO3, PLO6, PLO7","cat":"ge-tech"},{"code":"00-400-090-001","name_th":"การเป็นผู้ประกอบการและการนำเสนอขายงาน","name_en":"Entrepreneurship and Pitching for New Business","credits":"3(2-2-5)","num_clo":6,"plo1":0,"plo2":0,"plo3":1,"plo4":0,"plo5":6,"plo6":2,"plo7":6,"plo_support":"PLO3, PLO5, PLO6, PLO7","cat":"ge-entre"},{"code":"00-400-090-002","name_th":"เก่งประกอบการ","name_en":"Entrepreneur Masterclass","credits":"3(2-2-5)","num_clo":5,"plo1":0,"plo2":0,"plo3":0,"plo4":0,"plo5":5,"plo6":1,"plo7":2,"plo_support":"PLO5, PLO6, PLO7","cat":"ge-entre"},{"code":"00-400-090-003","name_th":"กล้องส่องกฎหมาย","name_en":"Law in Focus","credits":"3(3-0-6)","num_clo":1,"plo1":0,"plo2":1,"plo3":0,"plo4":0,"plo5":1,"plo6":0,"plo7":0,"plo_support":"PLO2, PLO5","cat":"ge-entre"},{"code":"00-400-100-001","name_th":"การพัฒนาคุณภาพชีวิตและสังคม","name_en":"Life and Social Quality Development","credits":"3(3-0-6)","num_clo":3,"plo1":0,"plo2":3,"plo3":1,"plo4":0,"plo5":0,"plo6":1,"plo7":1,"plo_support":"PLO2, PLO3, PLO6, PLO7","cat":"ge-social"},{"code":"00-400-100-002","name_th":"กีฬาและนันทนาการเพื่อสุขภาพ","name_en":"Sports and Recreation for Health","credits":"3(2-2-5)","num_clo":3,"plo1":0,"plo2":3,"plo3":0,"plo4":0,"plo5":0,"plo6":1,"plo7":1,"plo_support":"PLO2, PLO6, PLO7","cat":"ge-social"},{"code":"00-400-100-003","name_th":"การพัฒนาบุคลิกภาพ","name_en":"Personality Development","credits":"3(2-2-5)","num_clo":5,"plo1":0,"plo2":5,"plo3":0,"plo4":0,"plo5":1,"plo6":1,"plo7":1,"plo_support":"PLO2, PLO5, PLO6, PLO7","cat":"ge-social"},{"code":"00-400-100-004","name_th":"ลุยป่าอีสาน","name_en":"Isan Trekking","credits":"3(1-4-4)","num_clo":5,"plo1":0,"plo2":5,"plo3":0,"plo4":0,"plo5":0,"plo6":1,"plo7":1,"plo_support":"PLO2, PLO6, PLO7","cat":"ge-social"},{"code":"00-400-100-005","name_th":"สร้างคน สร้างชาติ","name_en":"Citizenship for Nation Building","credits":"3(2-2-5)","num_clo":4,"plo1":0,"plo2":4,"plo3":0,"plo4":0,"plo5":0,"plo6":2,"plo7":1,"plo_support":"PLO2, PLO6, PLO7","cat":"ge-social"},{"code":"00-400-100-006","name_th":"เศรษฐกิจพอเพียงเพื่อการพัฒนาคุณภาพชีวิต","name_en":"Sufficiency Economy for Well-Being","credits":"3(2-2-5)","num_clo":3,"plo1":0,"plo2":3,"plo3":0,"plo4":0,"plo5":0,"plo6":1,"plo7":1,"plo_support":"PLO2, PLO6, PLO7","cat":"ge-social"},{"code":"00-400-100-007","name_th":"พาเลาะเชิงสร้างสรรค์","name_en":"Isan Creative Travel","credits":"3(1-4-4)","num_clo":4,"plo1":0,"plo2":4,"plo3":1,"plo4":0,"plo5":2,"plo6":1,"plo7":1,"plo_support":"PLO2, PLO3, PLO5, PLO6, PLO7","cat":"ge-social"},{"code":"00-400-100-008","name_th":"รากเหง้า มทร.อีสาน","name_en":"Root of RMUTI","credits":"2(1-3-3)","num_clo":5,"plo1":0,"plo2":5,"plo3":0,"plo4":0,"plo5":1,"plo6":1,"plo7":1,"plo_support":"PLO2, PLO5, PLO6, PLO7","cat":"ge-social"},{"code":"00-400-100-009","name_th":"ชุมชนนวัตกรรมสร้างสรรค์","name_en":"Creative Innovation Community","credits":"3(1-4-4)","num_clo":4,"plo1":0,"plo2":3,"plo3":2,"plo4":0,"plo5":4,"plo6":1,"plo7":1,"plo_support":"PLO2, PLO3, PLO5, PLO6, PLO7","cat":"ge-social"},{"code":"00-400-100-010","name_th":"ของดีโคราช","name_en":"The Best of Korat","credits":"3(2-2-5)","num_clo":1,"plo1":0,"plo2":1,"plo3":0,"plo4":0,"plo5":0,"plo6":1,"plo7":0,"plo_support":"PLO2, PLO6","cat":"ge-social"},{"code":"02-005-011-105","name_th":"แคลคูลัส 1 สำหรับวิศวกร","name_en":"Calculus 1 for Engineers","credits":"3(3-0-6)","num_clo":7,"plo1":2,"plo2":0,"plo3":0,"plo4":1,"plo5":1,"plo6":2,"plo7":3,"plo_support":"PLO1, PLO4, PLO5, PLO6, PLO7","cat":"sci"},{"code":"02-005-011-106","name_th":"แคลคูลัส 2 สำหรับวิศวกร","name_en":"Calculus 2 for Engineers","credits":"3(3-0-6)","num_clo":7,"plo1":3,"plo2":0,"plo3":0,"plo4":1,"plo5":1,"plo6":2,"plo7":4,"plo_support":"PLO1, PLO4, PLO5, PLO6, PLO7","cat":"sci"},{"code":"02-005-022-105","name_th":"เคมีพื้นฐาน","name_en":"Fundamentals of Chemistry","credits":"3(3-0-6)","num_clo":7,"plo1":5,"plo2":0,"plo3":1,"plo4":0,"plo5":0,"plo6":1,"plo7":1,"plo_support":"PLO1, PLO3, PLO6, PLO7","cat":"sci"},{"code":"02-005-022-106","name_th":"ปฏิบัติการเคมีพื้นฐาน","name_en":"Fundamentals of Chemistry Laboratory","credits":"1(0-3-1)","num_clo":8,"plo1":6,"plo2":0,"plo3":1,"plo4":4,"plo5":1,"plo6":1,"plo7":0,"plo_support":"PLO1, PLO3, PLO4, PLO5, PLO6","cat":"sci"},{"code":"02-005-033-107","name_th":"ฟิสิกส์เชิงกล","name_en":"Mechanical Physics","credits":"3(3-0-6)","num_clo":5,"plo1":2,"plo2":1,"plo3":0,"plo4":0,"plo5":0,"plo6":2,"plo7":2,"plo_support":"PLO1, PLO2, PLO6, PLO7","cat":"sci"},{"code":"02-005-033-108","name_th":"ปฏิบัติการฟิสิกส์เชิงกล","name_en":"Mechanical Physics Laboratory","credits":"1(0-3-1)","num_clo":6,"plo1":2,"plo2":0,"plo3":0,"plo4":2,"plo5":1,"plo6":1,"plo7":1,"plo_support":"PLO1, PLO4, PLO5, PLO6, PLO7","cat":"sci"},{"code":"03-407-060-101","name_th":"วัสดุวิศวกรรม","name_en":"Engineering Materials","credits":"3(3-0-6)","num_clo":4,"plo1":3,"plo2":0,"plo3":0,"plo4":0,"plo5":2,"plo6":0,"plo7":0,"plo_support":"PLO1, PLO5","cat":"eng"},{"code":"03-407-070-101","name_th":"ทักษะพื้นฐานการปฏิบัติงานทางวิศวกรรม","name_en":"Practical Basic Skill of Engineering","credits":"2(0-4-2)","num_clo":5,"plo1":1,"plo2":0,"plo3":0,"plo4":4,"plo5":0,"plo6":0,"plo7":1,"plo_support":"PLO1, PLO4, PLO7","cat":"eng"},{"code":"06-407-100-101","name_th":"การโปรแกรมคอมพิวเตอร์","name_en":"Computer Programming","credits":"3(2-3-5)","num_clo":2,"plo1":0,"plo2":0,"plo3":2,"plo4":0,"plo5":0,"plo6":0,"plo7":2,"plo_support":"PLO3, PLO7","cat":"eng"},{"code":"06-407-310-102","name_th":"กลศาสตร์วิศวกรรม","name_en":"Engineering Mechanics","credits":"3(3-0-6)","num_clo":5,"plo1":4,"plo2":0,"plo3":0,"plo4":0,"plo5":1,"plo6":0,"plo7":0,"plo_support":"PLO1, PLO5","cat":"eng"},{"code":"06-407-310-103","name_th":"เขียนแบบวิศวกรรมอากาศยาน 1","name_en":"Aircraft Engineering Drawing 1","credits":"3(2-3-5)","num_clo":3,"plo1":0,"plo2":0,"plo3":0,"plo4":0,"plo5":0,"plo6":0,"plo7":3,"plo_support":"PLO7","cat":"eng"},{"code":"03-407-050-103","name_th":"กระบวนการผลิต","name_en":"Manufacturing Processes","credits":"3(3-0-6)","num_clo":3,"plo1":2,"plo2":0,"plo3":0,"plo4":0,"plo5":0,"plo6":1,"plo7":0,"plo_support":"PLO1, PLO6","cat":"eng"},{"code":"06-407-000-100","name_th":"พื้นฐานวิชาชีพวิศวกรรมอากาศยาน","name_en":"Fundamental to Aeronautical Engineering","credits":"3(2-3-5)","num_clo":3,"plo1":1,"plo2":1,"plo3":0,"plo4":2,"plo5":0,"plo6":1,"plo7":0,"plo_support":"PLO1, PLO2, PLO4, PLO6","cat":"ame"},{"code":"06-407-311-101","name_th":"ฝึกปฏิบัติการซ่อมบำรุงอากาศยานพื้นฐาน","name_en":"Basic Aircraft Maintenance Workshop","credits":"2(0-6-2)","num_clo":3,"plo1":0,"plo2":0,"plo3":0,"plo4":3,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO4","cat":"ame"},{"code":"06-407-311-202","name_th":"ระบบการจัดการความปลอดภัยและปัจจัยมนุษย์","name_en":"Aircraft Safety Management Systems and Human Factors","credits":"3(3-0-6)","num_clo":4,"plo1":0,"plo2":4,"plo3":0,"plo4":3,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO2, PLO4","cat":"ame"},{"code":"06-407-311-203","name_th":"กฎหมายการบิน","name_en":"Aviation Legislation","credits":"3(3-0-6)","num_clo":2,"plo1":0,"plo2":1,"plo3":0,"plo4":1,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO2, PLO4","cat":"ame"},{"code":"06-407-311-204","name_th":"อากาศพลศาสตร์","name_en":"Aerodynamics","credits":"3(3-0-6)","num_clo":2,"plo1":2,"plo2":0,"plo3":0,"plo4":0,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO1","cat":"ame"},{"code":"06-407-311-205","name_th":"เครื่องมือและอุปกรณ์วัดสำหรับงานซ่อมบำรุงอากาศยาน","name_en":"Hand Tools and Measuring Devices","credits":"3(3-0-6)","num_clo":3,"plo1":0,"plo2":0,"plo3":0,"plo4":3,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO4","cat":"ame"},{"code":"06-407-311-206","name_th":"เขียนแบบวิศวกรรมอากาศยาน 2","name_en":"Aircraft Engineering Drawing 2","credits":"3(2-3-5)","num_clo":5,"plo1":0,"plo2":1,"plo3":1,"plo4":0,"plo5":0,"plo6":0,"plo7":5,"plo_support":"PLO2, PLO3, PLO7","cat":"ame"},{"code":"06-407-311-207","name_th":"ไฟฟ้าเบื้องต้นสำหรับการซ่อมบำรุงอากาศยาน","name_en":"Electrical Fundamentals for Aircraft Maintenance","credits":"3(2-3-5)","num_clo":3,"plo1":0,"plo2":0,"plo3":0,"plo4":3,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO4","cat":"ame"},{"code":"06-407-311-208","name_th":"โครงสร้างอากาศยาน","name_en":"Aircraft Structures","credits":"3(3-0-6)","num_clo":3,"plo1":1,"plo2":0,"plo3":0,"plo4":3,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO1, PLO4","cat":"ame"},{"code":"06-407-311-209","name_th":"อิเล็กทรอนิกส์เบื้องต้นสำหรับการซ่อมบำรุงอากาศยาน","name_en":"Electronics Fundamentals for Aircraft Maintenance","credits":"3(2-3-5)","num_clo":3,"plo1":1,"plo2":0,"plo3":0,"plo4":3,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO1, PLO4","cat":"ame"},{"code":"06-407-311-210","name_th":"วัสดุและฮาร์ดแวร์","name_en":"Materials and Hardware","credits":"3(3-0-6)","num_clo":5,"plo1":3,"plo2":0,"plo3":0,"plo4":5,"plo5":2,"plo6":0,"plo7":0,"plo_support":"PLO1, PLO4, PLO5","cat":"ame"},{"code":"06-407-311-211","name_th":"ระบบอัตโนมัติอากาศยาน","name_en":"Aircraft Automation System","credits":"3(3-0-6)","num_clo":2,"plo1":0,"plo2":0,"plo3":0,"plo4":2,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO4","cat":"ame"},{"code":"06-407-311-212","name_th":"วิศวกรรมความร้อนและของไหล","name_en":"Thermo-Fluid Engineering","credits":"3(3-0-6)","num_clo":3,"plo1":1,"plo2":0,"plo3":0,"plo4":1,"plo5":2,"plo6":0,"plo7":0,"plo_support":"PLO1, PLO4, PLO5","cat":"ame"},{"code":"06-407-311-313","name_th":"ระบบอากาศยาน","name_en":"Aircraft Systems","credits":"3(3-0-6)","num_clo":3,"plo1":0,"plo2":0,"plo3":0,"plo4":3,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO4","cat":"ame"},{"code":"06-407-311-314","name_th":"การจัดการการซ่อมบำรุงอากาศยาน","name_en":"Aircraft Maintenance Management","credits":"3(3-0-6)","num_clo":3,"plo1":0,"plo2":0,"plo3":0,"plo4":3,"plo5":1,"plo6":0,"plo7":0,"plo_support":"PLO4, PLO5","cat":"ame"},{"code":"06-407-311-315","name_th":"ต้นกำลังอากาศยาน","name_en":"Aircraft Power Plants","credits":"3(3-0-6)","num_clo":3,"plo1":0,"plo2":0,"plo3":0,"plo4":3,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO4","cat":"ame"},{"code":"06-407-311-316","name_th":"เสถียรภาพและการควบคุมการบิน","name_en":"Aircraft Stability and Control","credits":"2(2-0-4)","num_clo":2,"plo1":0,"plo2":0,"plo3":2,"plo4":2,"plo5":1,"plo6":0,"plo7":0,"plo_support":"PLO3, PLO4, PLO5","cat":"ame"},{"code":"06-407-311-317","name_th":"ฝึกปฏิบัติการวัสดุและส่วนห่อหุ้มอากาศยาน","name_en":"Aircraft Materials and Covering Workshop","credits":"2(0-6-2)","num_clo":4,"plo1":0,"plo2":0,"plo3":0,"plo4":4,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO4","cat":"ame"},{"code":"06-407-311-318","name_th":"อิเล็กทรอนิกส์การบินพื้นฐาน","name_en":"Basic Avionics","credits":"3(2-3-5)","num_clo":2,"plo1":1,"plo2":0,"plo3":0,"plo4":1,"plo5":0,"plo6":0,"plo7":1,"plo_support":"PLO1, PLO4, PLO7","cat":"ame"},{"code":"06-407-311-319","name_th":"การออกแบบอากาศยาน","name_en":"Aircraft Design","credits":"3(3-0-6)","num_clo":3,"plo1":0,"plo2":0,"plo3":3,"plo4":3,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO3, PLO4","cat":"ame"},{"code":"06-407-311-320","name_th":"การตรวจสอบและซ่อมแซมชิ้นส่วนอากาศยาน","name_en":"Aircraft Component Inspection and Repair","credits":"3(2-3-5)","num_clo":4,"plo1":0,"plo2":0,"plo3":0,"plo4":4,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO4","cat":"ame"},{"code":"06-407-311-321","name_th":"ฝึกปฏิบัติการระบบปรับความดันบรรยากาศ ป้องกันอัคคีภัยและป้องกันน้ำแข็ง","name_en":"Aircraft Pressurization, Fire & Ice Protection Workshop","credits":"1(0-3-1)","num_clo":3,"plo1":0,"plo2":0,"plo3":0,"plo4":3,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO4","cat":"ame"},{"code":"06-407-311-322","name_th":"ฝึกปฏิบัติการระบบเชื้อเพลิงของเครื่องยนต์และของไหลในท่อ","name_en":"Engine Fuel System and Fluid Lines Workshop","credits":"1(0-3-1)","num_clo":3,"plo1":0,"plo2":0,"plo3":0,"plo4":3,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO4","cat":"ame"},{"code":"06-407-311-323","name_th":"ภาษาอังกฤษสำหรับวิศวกรรมซ่อมบำรุงอากาศยาน","name_en":"English for Aircraft Maintenance Engineering","credits":"1(1-0-2)","num_clo":3,"plo1":0,"plo2":0,"plo3":0,"plo4":3,"plo5":0,"plo6":0,"plo7":3,"plo_support":"PLO4, PLO7","cat":"ame"},{"code":"06-407-311-324","name_th":"การเตรียมโครงงานวิศวกรรมซ่อมบำรุงอากาศยาน","name_en":"Aircraft Maintenance Engineering Pre-Project","credits":"1(1-0-2)","num_clo":6,"plo1":0,"plo2":0,"plo3":1,"plo4":6,"plo5":1,"plo6":2,"plo7":2,"plo_support":"PLO3, PLO4, PLO5, PLO6, PLO7","cat":"ame"},{"code":"06-407-311-325","name_th":"โครงงานวิศวกรรมซ่อมบำรุงอากาศยาน","name_en":"Aircraft Maintenance Engineering Project","credits":"3(1-6-4)","num_clo":7,"plo1":0,"plo2":0,"plo3":0,"plo4":7,"plo5":4,"plo6":1,"plo7":1,"plo_support":"PLO4, PLO5, PLO6, PLO7","cat":"ame"},{"code":"03-407-073-301","name_th":"การเตรียมความพร้อมการฝึกประสบการณ์วิชาชีพ","name_en":"Preparation for Professional Experience","credits":"1(1-0-2)","num_clo":5,"plo1":1,"plo2":2,"plo3":0,"plo4":0,"plo5":1,"plo6":2,"plo7":2,"plo_support":"PLO1, PLO2, PLO5, PLO6, PLO7","cat":"ame"},{"code":"03-407-073-405","name_th":"การฝึกงาน 2","name_en":"Practicum 2","credits":"6(0-40-0)","num_clo":3,"plo1":0,"plo2":0,"plo3":2,"plo4":0,"plo5":0,"plo6":1,"plo7":0,"plo_support":"PLO3, PLO6","cat":"ame"},{"code":"06-407-312-301","name_th":"ระบบอากาศยานไร้นักบินและการใช้งาน","name_en":"Unmanned Aerial Systems and Operation","credits":"3(3-0-6)","num_clo":3,"plo1":0,"plo2":0,"plo3":1,"plo4":3,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO3, PLO4","cat":"elec"},{"code":"06-407-312-302","name_th":"ระเบียบวิธีคำนวณเชิงตัวเลขสำหรับงานวิศวกรรม","name_en":"Numerical Method for Engineering","credits":"3(3-0-6)","num_clo":4,"plo1":4,"plo2":0,"plo3":3,"plo4":2,"plo5":1,"plo6":0,"plo7":0,"plo_support":"PLO1, PLO3, PLO4, PLO5","cat":"elec"},{"code":"06-407-312-303","name_th":"ไฟไนต์เอลิเมนต์สำหรับวิศวกรรมซ่อมอากาศยาน","name_en":"Finite Element for Aircraft Maintenance Engineering","credits":"3(3-0-6)","num_clo":4,"plo1":0,"plo2":0,"plo3":3,"plo4":4,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO3, PLO4","cat":"elec"},{"code":"06-407-312-304","name_th":"คอมพิวเตอร์ช่วยในการออกแบบทางวิศวกรรมซ่อมบำรุงอากาศยาน","name_en":"Computer Aided Aircraft Maintenance Engineering Design","credits":"3(3-0-6)","num_clo":3,"plo1":1,"plo2":0,"plo3":3,"plo4":3,"plo5":1,"plo6":0,"plo7":0,"plo_support":"PLO1, PLO3, PLO4, PLO5","cat":"elec"},{"code":"06-407-312-305","name_th":"การมองเห็นของคอมพิวเตอร์และการเรียนรู้ของเครื่อง สำหรับ UAV","name_en":"Computer Vision and Machine Learning for UAV","credits":"3(3-0-6)","num_clo":2,"plo1":0,"plo2":0,"plo3":2,"plo4":1,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO3, PLO4","cat":"elec"},{"code":"06-407-312-306","name_th":"การวิเคราะห์และจำลองปัญหาของวัสดุคอมโพสิต","name_en":"Composite Materials Analysis and Simulation","credits":"3(3-0-6)","num_clo":3,"plo1":1,"plo2":0,"plo3":0,"plo4":0,"plo5":2,"plo6":0,"plo7":0,"plo_support":"PLO1, PLO5","cat":"elec"},{"code":"06-407-312-307","name_th":"วัสดุคอมโพสิต","name_en":"Composite Materials","credits":"3(3-0-6)","num_clo":3,"plo1":2,"plo2":0,"plo3":0,"plo4":0,"plo5":1,"plo6":0,"plo7":0,"plo_support":"PLO1, PLO5","cat":"elec"},{"code":"06-407-312-308","name_th":"นักบินโดรน","name_en":"Drone Pilot","credits":"3(3-0-6)","num_clo":3,"plo1":0,"plo2":1,"plo3":3,"plo4":3,"plo5":0,"plo6":0,"plo7":0,"plo_support":"PLO2, PLO3, PLO4","cat":"elec"},{"code":"06-407-312-309","name_th":"เทคนิคดิจิตอลและระบบเครื่องมืออิเล็กทรอนิกส์","name_en":"Digital Techniques and Electronics Instrument Systems","credits":"3(2-3-5)","num_clo":3,"plo1":0,"plo2":0,"plo3":0,"plo4":2,"plo5":0,"plo6":0,"plo7":1,"plo_support":"PLO4, PLO7","cat":"elec"}];
+
+const CATS = {
+  'ge-think': { label:'GE · ทักษะการคิดสร้างสรรค์', group:'ge' },
+  'ge-lang':  { label:'GE · ทักษะการสื่อสาร', group:'ge' },
+  'ge-tech':  { label:'GE · ทักษะเทคโนโลยีนวัตกรรม', group:'ge' },
+  'ge-entre': { label:'GE · ทักษะผู้ประกอบการ', group:'ge' },
+  'ge-social':{ label:'GE · ทักษะสังคมและชุมชน', group:'ge' },
+  'sci':      { label:'วิชาพื้นฐานคณิตศาสตร์และวิทยาศาสตร์', group:'sci' },
+  'eng':      { label:'วิชาพื้นฐานวิศวกรรม', group:'eng' },
+  'ame':      { label:'วิชาเฉพาะด้าน AME (บังคับ + โครงงาน + ฝึกงาน)', group:'ame' },
+  'elec':     { label:'วิชาเลือกทางวิศวกรรม (06-407-312)', group:'elec' },
+};
+
+/* ══════════════════════
+   KPI COUNTER ANIMATION
+══════════════════════ */
+function countUp(id, target, dur=1400) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let start = null;
+  function step(ts) {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / dur, 1);
+    el.textContent = Math.round(p * target);
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+setTimeout(() => {
+  countUp('kn2', 84, 1000);
+  countUp('kn3', 313, 1200);
+  countUp('kn4', 468, 1400);
+}, 200);
+
+/* ══════════════════════
+   VIEW SWITCHER
+══════════════════════ */
+function showView(id, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('show'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('on'));
+  document.getElementById('v-' + id).classList.add('show');
+  btn.classList.add('on');
+}
+
+/* ══════════════════════
+   BUILD PLO CARDS
+══════════════════════ */
+const maxCLO = Math.max(...PLO_DATA.map(p => p.count));
+const R = 28, CIRC = 2 * Math.PI * R;
+let activePLO = null;
+
+function buildPLOCards() {
+  const grid = document.getElementById('ploGrid');
+  PLO_DATA.forEach(p => {
+    const pct = Math.round(p.count / maxCLO * 100);
+    const dash = CIRC * (1 - p.count / maxCLO);
+    const card = document.createElement('div');
+    card.className = `plo-card pc${p.id}`;
+    card.id = 'pc' + p.id;
+    card.innerHTML = `
+      <div class="plo-id">PLO${p.id}</div>
+      <div class="plo-ring">
+        <svg width="68" height="68" viewBox="0 0 68 68">
+          <circle class="pr-bg" cx="34" cy="34" r="${R}"/>
+          <circle class="pr-fill" id="prf${p.id}" cx="34" cy="34" r="${R}"
+            stroke="${p.hex}" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}"/>
+        </svg>
+        <div class="pr-label">
+          <span class="pr-num" style="color:${p.hex}">${p.count}</span>
+          <span class="pr-sub">CLO</span>
+        </div>
+      </div>
+      <span class="plo-skill-type ${p.type==='Specific'?'st-specific':'st-generic'}">${p.type==='Specific'?'Specific':'Generic'}</span>
+      <div class="plo-desc">${p.desc.substring(0,52)}…</div>
+      <div class="plo-tags">${p.kw.slice(0,3).map(k=>`<span class="plo-tag">${k}</span>`).join('')}</div>
+    `;
+    card.onclick = () => togglePLO(p);
+    grid.appendChild(card);
+    setTimeout(() => {
+      document.getElementById('prf' + p.id).style.strokeDashoffset = dash;
+    }, 300 + p.id * 80);
+  });
+}
+
+function togglePLO(p) {
+  const panel = document.getElementById('ploDetail');
+  if (activePLO === p.id) {
+    panel.classList.remove('open');
+    activePLO = null;
+    document.querySelectorAll('.plo-card').forEach(c => c.classList.remove('selected'));
+    return;
+  }
+  activePLO = p.id;
+  document.querySelectorAll('.plo-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('pc' + p.id).classList.add('selected');
+
+  const bg = p.hex + '22', border = p.hex + '55';
+  panel.innerHTML = `
+    <div class="pd-badge" style="background:${bg};border:1px solid ${border};color:${p.hex}">PLO${p.id}</div>
+    <div class="pd-body">
+      <div class="pd-title" style="color:${p.hex}">${p.title}</div>
+      <div class="pd-desc">${p.desc}</div>
+      <div class="pd-kws">${p.kw.map(k=>`<span class="pd-kw plo-tag" style="background:${bg};border-color:${border};color:${p.hex}">${k}</span>`).join('')}</div>
+    </div>
+  `;
+  panel.classList.add('open');
+}
+
+/* ══════════════════════
+   BUILD BAR CHART
+══════════════════════ */
+const BAR_DESCS = [
+  'คณิต / วิทยาศาสตร์ / วิศวกรรมพื้นฐาน',
+  'สังคม / สิ่งแวดล้อม / อุตสาหกรรม',
+  'เทคโนโลยี / คอมพิวเตอร์ / นวัตกรรม',
+  'ซ่อมบำรุง / ตรวจสอบ / อากาศยาน  ★',
+  'แก้ปัญหา / วิเคราะห์ / ผู้ประกอบการ',
+  'คุณธรรม / จริยธรรม / ทีมงาน',
+  'ภาษา / สื่อสาร / นำเสนอ',
+];
+
+function buildBars() {
+  const list = document.getElementById('barList');
+  PLO_DATA.forEach((p, i) => {
+    const pct = Math.round(p.count / maxCLO * 100);
+    const row = document.createElement('div');
+    row.className = 'bar-item';
+    row.innerHTML = `
+      <span class="bi-label" style="color:${p.hex}">PLO${p.id}</span>
+      <div class="bi-track">
+        <div class="bi-bar" id="bb${p.id}" style="width:0%;background:linear-gradient(90deg,${p.hex}88,${p.hex})">
+          ${p.count} CLO
+        </div>
+      </div>
+      <span class="bi-count" style="color:${p.hex}">${p.count}</span>
+      <span class="bi-desc">${BAR_DESCS[i]}</span>
+    `;
+    list.appendChild(row);
+    setTimeout(() => {
+      document.getElementById('bb' + p.id).style.width = pct + '%';
+    }, 600 + i * 120);
+  });
+
+  // Donut chart
+  const specific = PLO_DATA.filter(p=>p.type==='Specific').reduce((a,p)=>a+p.count,0);
+  const generic  = PLO_DATA.filter(p=>p.type==='Generic').reduce((a,p)=>a+p.count,0);
+  const total = specific + generic;
+  const R2=35, C2=2*Math.PI*R2;
+  const spct = specific/total, gpct = generic/total;
+  const donut = document.getElementById('donut');
+  donut.innerHTML = `
+    <circle fill="none" stroke="rgba(255,255,255,.06)" stroke-width="12" cx="50" cy="50" r="${R2}"/>
+    <circle fill="none" stroke="#58a6ff" stroke-width="12" cx="50" cy="50" r="${R2}"
+      stroke-dasharray="${C2}" stroke-dashoffset="${C2*(1-spct)}"
+      style="transform-origin:50px 50px;transform:rotate(-90deg);transition:stroke-dashoffset 1.5s ease"/>
+    <circle fill="none" stroke="#39d353" stroke-width="12" cx="50" cy="50" r="${R2}"
+      stroke-dasharray="${C2}" stroke-dashoffset="${C2*(1-gpct)}"
+      stroke-dashoffset="${C2*(1-gpct)+C2*spct}"
+      style="transform-origin:50px 50px;transform:rotate(-90deg) translate(-${C2*spct}px,0);display:none"/>
+    <text x="50" y="54" text-anchor="middle" fill="white" font-family="'JetBrains Mono'" font-size="11" font-weight="700">${Math.round(spct*100)}%</text>
+  `;
+
+  const legend = document.getElementById('donutLegend');
+  [['#58a6ff','Specific Skills (PLO1-5)',specific],['#39d353','Generic Skills (PLO6-7)',generic]].forEach(([c,l,v])=>{
+    legend.innerHTML += `<div class="dl-item"><div class="dl-dot" style="background:${c}"></div><span>${l}</span><span class="dl-pct" style="color:${c}">${v}</span></div>`;
+  });
+
+  // Top courses
+  const top = [...COURSES].sort((a,b)=>b.num_clo-a.num_clo).slice(0,8);
+  const tl = document.getElementById('topList');
+  top.forEach((c,i) => {
+    const links = [c.plo1,c.plo2,c.plo3,c.plo4,c.plo5,c.plo6,c.plo7].reduce((a,v)=>a+v,0);
+    tl.innerHTML += `<div class="tl-item">
+      <span class="tl-rank">${i+1}</span>
+      <span class="tl-name" title="${c.name_th}">${c.name_th}</span>
+      <span class="tl-val">${c.num_clo} CLO</span>
+    </div>`;
+  });
+}
+
+/* ══════════════════════
+   BUILD HEATMAP
+══════════════════════ */
+function cellColor(v, ploIdx) {
+  if (!v) return 'c-0';
+  const colors = ['#58a6ff','#3fb950','#bc8cff','#f78166','#e3b341','#ff7b72','#39d353'];
+  const c = colors[ploIdx];
+  const alpha = v===1?'.2':v<=3?'.35':v<=5?'.55':'.75';
+  return `background:rgba(${hexToRgb(c)},${alpha});color:${c}`;
+}
+
+function hexToRgb(hex) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return `${r},${g},${b}`;
+}
+
+let currentFilter = 'all';
+function buildHeatmap(filter='all') {
+  currentFilter = filter;
+  const tbl = document.getElementById('hmTable');
+  const plo_headers = PLO_DATA.map(p=>`<th class="th-p" style="color:${p.hex}">PLO${p.id}</th>`).join('');
+  let html = `<thead class="hm-head"><tr>
+    <th class="th-n">รายวิชา</th>
+    <th class="th-c">รหัสวิชา</th>
+    <th style="min-width:46px;font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--subtext)">CLO</th>
+    ${plo_headers}
+    <th style="min-width:52px;font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--subtext)">Links</th>
+  </tr></thead><tbody>`;
+
+  let prevCat = null;
+  COURSES.forEach(c => {
+    const grp = CATS[c.cat]?.group || c.cat;
+    if (filter !== 'all' && grp !== filter) return;
+    if (c.cat !== prevCat) {
+      prevCat = c.cat;
+      html += `<tr class="cat-sep"><td colspan="12">▸ ${CATS[c.cat]?.label || c.cat}</td></tr>`;
+    }
+    const pvals = [c.plo1,c.plo2,c.plo3,c.plo4,c.plo5,c.plo6,c.plo7];
+    const total = pvals.reduce((a,v)=>a+v,0);
+    const cells = pvals.map((v,i) => {
+      if (!v) return `<td><div class="cell c-0"></div></td>`;
+      const p = PLO_DATA[i];
+      const alpha = v===1?.18:v<=3?.32:v<=5?.5:.72;
+      const style = `background:rgba(${hexToRgb(p.hex)},${alpha});color:${p.hex}`;
+      return `<td><div class="cell" style="${style}"
+        onmouseenter="showTip(event,'${c.name_th.replace(/'/g,"\\'")}','PLO${i+1}',${v},'${p.hex}')"
+        onmouseleave="hideTip()">${v}</div></td>`;
+    }).join('');
+    html += `<tr>
+      <td class="td-n" title="${c.name_th}">${c.name_th}</td>
+      <td class="td-c">${c.code}</td>
+      <td class="td-cnt">${c.num_clo}</td>
+      ${cells}
+      <td class="td-cnt" style="color:var(--c4)">${total}</td>
+    </tr>`;
+  });
+  html += '</tbody>';
+  tbl.innerHTML = html;
+}
+
+function setupHMFilters() {
+  const wrap = document.getElementById('hmFilters');
+  const opts = [
+    ['all','ทั้งหมด (84)'],
+    ['ge','GE ศึกษาทั่วไป'],
+    ['sci','คณิต/วิทยาศาสตร์'],
+    ['eng','วิศวกรรมพื้นฐาน'],
+    ['ame','วิชาเฉพาะ AME'],
+    ['elec','วิชาเลือก'],
+  ];
+  opts.forEach(([val,label]) => {
+    const btn = document.createElement('button');
+    btn.className = 'hm-filter' + (val==='all'?' on':'');
+    btn.textContent = label;
+    btn.onclick = () => {
+      document.querySelectorAll('.hm-filter').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      buildHeatmap(val);
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+/* ══════════════════════
+   BUILD CLO TABLE
+══════════════════════ */
+const PLO_COLORS = PLO_DATA.map(p=>p.hex);
+let cloData = [];
+
+function buildCLOTable() {
+  // Flatten courses to CLO rows (simulated from heatmap data)
+  COURSES.forEach(c => {
+    const plos = [c.plo1,c.plo2,c.plo3,c.plo4,c.plo5,c.plo6,c.plo7];
+    // Each course's CLO rows
+    const mapped = plos.map((v,i)=>v>0?`PLO${i+1}`:null).filter(Boolean);
+    cloData.push({
+      code: c.code, name: c.name_th, name_en: c.name_en,
+      credits: c.credits, num_clo: c.num_clo,
+      plos: mapped, cat: CATS[c.cat]?.label || c.cat,
+      p: plos
+    });
+  });
+  renderCLOTable(cloData);
+}
+
+function renderCLOTable(data) {
+  const tbl = document.getElementById('cloTable');
+  const count = document.getElementById('cloCount');
+  count.textContent = `แสดง ${data.length} จาก 84 รายวิชา`;
+  let h = `<thead><tr>
+    <th style="min-width:130px">รหัสวิชา</th>
+    <th style="min-width:200px">ชื่อรายวิชา (ไทย)</th>
+    <th style="min-width:80px;text-align:center">หน่วยกิต</th>
+    <th style="min-width:50px;text-align:center">CLO</th>
+    <th style="min-width:200px">PLO ที่รายวิชาสนับสนุน</th>
+    <th style="min-width:130px">กลุ่มวิชา</th>
+  </tr></thead><tbody>`;
+  data.forEach(d => {
+    const chips = d.plos.map(pl => {
+      const idx = parseInt(pl.replace('PLO',''))-1;
+      const bg = PLO_COLORS[idx]+'22', border = PLO_COLORS[idx]+'55';
+      return `<span class="plo-chip" style="background:${bg};border:1px solid ${border};color:${PLO_COLORS[idx]}">${pl}</span>`;
+    }).join('');
+    h += `<tr>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--subtext)">${d.code}</td>
+      <td>${d.name}<br><span style="font-size:10px;color:var(--subtext)">${d.name_en}</span></td>
+      <td style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px">${d.credits}</td>
+      <td style="text-align:center;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--c4)">${d.num_clo}</td>
+      <td>${chips}</td>
+      <td style="font-size:11px;color:var(--subtext)">${d.cat}</td>
+    </tr>`;
+  });
+  h += '</tbody>';
+  tbl.innerHTML = h;
+}
+
+function filterCLO() {
+  const q = document.getElementById('cloSearch').value.toLowerCase().trim();
+  if (!q) { renderCLOTable(cloData); return; }
+  const filtered = cloData.filter(d =>
+    d.code.toLowerCase().includes(q) ||
+    d.name.toLowerCase().includes(q) ||
+    d.name_en.toLowerCase().includes(q) ||
+    d.plos.some(pl=>pl.toLowerCase().includes(q)) ||
+    d.cat.toLowerCase().includes(q)
+  );
+  renderCLOTable(filtered);
+}
+
+/* ══════════════════════
+   BUILD INSIGHTS
+══════════════════════ */
+function buildInsights() {
+  const insights = [
+    { ico:'🎯', title:'PLO4 เป็น Dominant PLO (105 CLO / 22.4%)', desc:'วิชาซ่อมบำรุงอากาศยานโดยตรงเชื่อมโยงกับ PLO4 มากที่สุด สะท้อน Core Identity ของหลักสูตร AME ที่เน้นทักษะปฏิบัติ' },
+    { ico:'🌐', title:'PLO7 สูงเป็นอันดับ 2 (85 CLO / 18.2%)', desc:'ทักษะภาษาอังกฤษและการสื่อสารถูกบูรณาการทั่วทั้งหลักสูตร โดยมีวิชา English for AME โดยตรง บ่งชี้ความสำคัญของ Technical Communication' },
+    { ico:'🔗', title:'PLO Coverage ครบทุกรายวิชาหลัก', desc:'วิชาเฉพาะ AME (06-407-311-xxx) ทุกวิชาเชื่อมโยง PLO4 เป็นหลัก หลายวิชาเชื่อมซ้อนกับ PLO1/PLO5 แสดง Multi-PLO Support ที่แข็งแกร่ง' },
+    { ico:'📈', title:'Capstone เชื่อมโยง PLO ครบ 4 ข้อ', desc:'โครงงานวิศวกรรมซ่อมบำรุงอากาศยาน (06-407-311-325): PLO4(7) + PLO5(4) + PLO6(1) + PLO7(1) — รวม 13 Links เป็น Integrative Capstone ที่สมบูรณ์' },
+    { ico:'⚗️', title:'ปฏิบัติการเคมีพื้นฐาน: 8 CLO ใน 5 PLO', desc:'รายวิชาที่มี CLO มากที่สุด (8 CLO) ครอบคลุม PLO1, PLO3, PLO4, PLO5, PLO6 — แสดง Scientific Foundation ที่แข็งแกร่งของหลักสูตร' },
+    { ico:'🚁', title:'วิชาเลือกรองรับเทคโนโลยีอนาคต', desc:'วิชาเลือก 06-407-312 ครอบคลุม UAV, AI/ML, FEM, Composite, Computer-Aided Design — เตรียมบัณฑิตสำหรับ Next-Gen Aviation Maintenance' },
+  ];
+  const il = document.getElementById('insightList');
+  insights.forEach(ins => {
+    il.innerHTML += `<div class="insight-item">
+      <div class="ins-icon">${ins.ico}</div>
+      <div><div class="ins-title">${ins.title}</div><div class="ins-desc">${ins.desc}</div></div>
+    </div>`;
+  });
+}
+
+/* ══════════════════════
+   TOOLTIP
+══════════════════════ */
+function showTip(e, name, plo, count, color) {
+  const ploObj = PLO_DATA.find(p=>'PLO'+p.id===plo);
+  const tip = document.getElementById('tooltip');
+  tip.innerHTML = `<strong style="color:#fff">${name}</strong><br>
+    <span style="color:${color}">${plo}</span>: <strong style="color:#fff">${count}</strong> CLO ที่เชื่อมโยง<br>
+    <span style="font-size:11px;color:var(--subtext)">${ploObj.desc.substring(0,80)}…</span>`;
+  tip.style.display = 'block';
+  tip.style.left = (e.clientX + 14) + 'px';
+  tip.style.top = (e.clientY - 36) + 'px';
+}
+function hideTip() { document.getElementById('tooltip').style.display='none'; }
+
+/* ══════════════════════
+   INIT
+══════════════════════ */
+buildPLOCards();
+buildBars();
+setupHMFilters();
+buildHeatmap();
+buildCLOTable();
+buildInsights();
+</script>
+</body>
+</html>
